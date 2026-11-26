@@ -47,6 +47,8 @@ The direct-force model uses Newtonian pairwise gravitational interactions. Diagn
 
 • code/long_duration_and_figure8.py — runs the 1,000-orbit eccentric Kepler resolution sweep and the figure-eight return-error experiment. This is a longer run and uses Numba-compiled kernels.
 
+• code/pythagorean_experiment.py — simulates the classical Pythagorean three-body problem using direct Newtonian gravitational integration with SciPy’s adaptive DOP853 method. Includes trajectory, energy-error, and pairwise-separation diagnostics.
+
 • results/tables/ — CSV benchmark tables and run metadata.
 
 • results/figures/ — plots used for analysis and the manuscript.
@@ -179,7 +181,26 @@ It writes or updates:
 
 The first run may take longer because Numba compiles the numerical kernels. Check the terminal output for all nine method/resolution combinations and inspect the resolution-comparison CSV. The figure-eight experiment uses rounded initial conditions and is not treated as an external validation or as a basis for ranking the integrators.
 
-6. Run the original/main experiment suite
+6. Classical Pythagorean Three-Body Problem
+
+python code/pythagorean_experiment.py
+
+This experiment extends the benchmark to the classical Pythagorean three-body problem. Three bodies with masses 3, 4, and 5 begin at rest at positions (1, 3), (−2, −1), and (1, −1), respectively, under Newtonian gravity with (G=1).
+
+The equations of motion are integrated over (t=0) to (70) using SciPy’s adaptive DOP853 method. The experiment examines the resulting close encounters and complex orbital evolution, with diagnostics for total-energy error and pairwise separation.
+
+It generates:
+
+* results/figures/pythagorean_trajectory.png
+* results/figures/pythagorean_energy_error.png
+* results/figures/pythagorean_pairwise_separation.png
+* results/tables/pythagorean_results.csv
+* results/tables/pythagorean_energy_error.csv
+* results/tables/pythagorean_summary.csv
+
+The results provide an additional three-body test case for examining numerical behaviour during close gravitational encounters. This experiment uses DOP853 independently and is not intended as a direct comparison or ranking of the fixed-step integration methods.
+
+7. Run the original/main experiment suite
 
 ```bash
 python code/nbody_research.py
@@ -209,7 +230,7 @@ These scripts are reproducibility/benchmark programs; the repository does not cu
 
 • The figure-eight experiment uses rounded initial conditions, so its return-error floor is influenced by the precision of those initial conditions.
 
-• The Pythagorean close-encounter experiment is under-resolved and is not used to rank methods.
+• The classical Pythagorean three-body experiment provides an additional close-encounter test case using DOP853. Its results are interpreted through trajectory and conservation diagnostics and are not used to rank the fixed-step integrators.
 
 • Comparisons against REBOUND and JPL Horizons have not been completed. The project therefore does not claim external validation against those tools.
 
