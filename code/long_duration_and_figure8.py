@@ -76,6 +76,12 @@ def exact_kepler(t):
     return x,y,vx,vy
 
 def main():
+    # Compile Numba functions before benchmarking.
+    warmup_h = PERIOD / 10000
+
+    run_verlet(1, 1, warmup_h)
+    run_rk4(1, 1, warmup_h)
+    run_yoshida(1, 1, warmup_h)
     # Resolve the long-run diagnostics at 200 samples per orbit. The 10,000-step/orbit
     # run remains the main figure; 5,000 and 20,000 provide resolution checks.
     orbits=1000
@@ -120,7 +126,7 @@ def main():
     axs[1].set_yscale('log'); axs[1].set_ylabel('Absolute unwrapped true-longitude error (rad)'); axs[1].set_xlabel('Elapsed orbital periods')
     axs[0].legend(ncol=3); axs[0].grid(True,which='both',alpha=.25); axs[1].grid(True,which='both',alpha=.25)
     fig.suptitle('Long-duration eccentric Kepler integration (e = 0.9; 10,000 steps/orbit)')
-    fig.tight_layout(); fig.savefig(FIG / 'eccentric_long_duration.png',dpi=220,bbox_inches='tight'); plt.close(fig)
+    fig.tight_layout(); fig.savefig(FIG / 'eccentric_long_duration.png',dpi=220,bbox_inches='tight')
     # Figure-eight RK4 one period return test with truncated published ICs
     @njit
     def acc3(r):
@@ -156,4 +162,5 @@ def main():
         f.write('Platform: '+platform.platform()+'\n')
         import numpy, scipy, numba
         f.write(f'Python: {platform.python_version()}\nNumPy: {numpy.__version__}\nSciPy: {scipy.__version__}\nNumba: {numba.__version__}\n')
-        if __name__=='__main__': main()
+    plt.show()
+if __name__=='__main__': main()
