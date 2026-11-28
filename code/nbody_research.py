@@ -214,7 +214,6 @@ def plot_save(name, title):
 
 def save(fig, name):
     fig.savefig(os.path.join(OUTPUT, name), bbox_inches="tight")
-    plt.close(fig)
 
 def experiment_two_body_orbit():
     r0,v0,m = sun_earth()
@@ -456,9 +455,18 @@ def run_all():
     experiment_momentum_com()
     experiment_scaling()
     experiment_softening()
-    result=summary()
-    print(result.to_string(index=False))
-    print(f"\nFigures and tables saved to: {OUTPUT}")
 
+    result = summary()
+
+    print("\n" + "=" * 70)
+    print("N-BODY SIMULATION: SUMMARY RESULTS")
+    print("=" * 70)
+    print(result.to_string(index=False))
+    print("=" * 70)
+
+    print(f"\nAll figures and tables saved to: {OUTPUT}")
+    print("\nDisplaying generated figures...")
+
+    plt.show()
 if __name__=="__main__":
     run_all()
