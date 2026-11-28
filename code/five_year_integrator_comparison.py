@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+(ROOT / "results" / "tables").mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(ROOT / "code"))
 import nbody_research as nbody
 
