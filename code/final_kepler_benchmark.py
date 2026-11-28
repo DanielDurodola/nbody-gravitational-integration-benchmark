@@ -125,13 +125,13 @@ def run_eccentric_sweep():
     ax.scatter([sol.nfev],[dop_err],marker='*',s=120,label=f'DOP853 adaptive ({sol.nfev:,} RHS evals)')
     ax.set_xlabel('Force / right-hand-side evaluations'); ax.set_ylabel('Maximum position error (a units)')
     ax.set_title('Work–precision against exact Kepler solution (e = 0.9)')
-    ax.grid(True,which='both',alpha=.25); ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(FIG/'kepler_exact_work_precision.png',dpi=320); plt.close(fig)
+    ax.grid(True,which='both',alpha=.25); ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(FIG/'kepler_exact_work_precision.png',dpi=320)
     fig,ax=plt.subplots(figsize=(7.2,5.2))
     for method,g in df[df.steps_per_orbit.notna()].groupby('method'):
         ax.loglog(g.steps_per_orbit,g.max_position_error_a_units,'o-',label=method)
     ax.set_xlabel('Steps per orbit'); ax.set_ylabel('Maximum position error (a units)')
     ax.set_title('Eccentric Kepler convergence against analytical solution')
-    ax.grid(True,which='both',alpha=.25); ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(FIG/'kepler_exact_convergence.png',dpi=320); plt.close(fig)
+    ax.grid(True,which='both',alpha=.25); ax.legend(fontsize=8); fig.tight_layout(); fig.savefig(FIG/'kepler_exact_convergence.png',dpi=320)
     return df,slope_rows,sol.nfev,dop_err
 
 def energy_slope_test():
@@ -158,12 +158,44 @@ def energy_slope_test():
         ax.loglog(g.steps_per_orbit,g.max_relative_energy_error,'o-',label=f'e = {e:g}')
     ax.set_xlabel('Steps per orbit'); ax.set_ylabel('Maximum relative energy error')
     ax.set_title('Velocity-Verlet energy error: circular versus eccentric Kepler orbit')
-    ax.grid(True,which='both',alpha=.25); ax.legend(); fig.tight_layout(); fig.savefig(OUT/'verlet_energy_slope_exact_grid.png',dpi=320); plt.close(fig)
+    ax.grid(True,which='both',alpha=.25); ax.legend(); fig.tight_layout(); fig.savefig(OUT/'verlet_energy_slope_exact_grid.png',dpi=320)
     return df,slopes
 
-if __name__=='__main__':
-    df,slopes,nfev,doperr=run_eccentric_sweep()
-    print('WORK-PRECISION\n',df.to_string(index=False)); print('POSITION SLOPES',slopes,'DOP853 NFEV',nfev,'DOP853 exact max error',doperr)
-    edf,esl=energy_slope_test(); print('ENERGY SLOPES',esl)
-    meta={'python':sys.version,'numpy':np.__version__,'scipy':scipy.__version__,'platform':platform.platform(),'cpu_model':'AMD EPYC 9V74 80-Core Processor','cpu_visible_to_process':3,'reference':'analytical Kepler equation for fixed-step comparisons; DOP853 adaptive baseline rtol=2.3e-14, atol=2.3e-15','force_evaluations_per_step':'cached velocity-Verlet=1 new acceleration per step; RK4=4; Yoshida4=3 new acceleration evaluations per composed step','timing':'single-run exploratory timing; accuracy conclusions use analytical solution, not runtime'}
-    (OUT/'final_benchmark_metadata.json').write_text(json.dumps(meta,indent=2))
+if __name__ == '__main__':
+    df, slopes, nfev, doperr = run_eccentric_sweep()
+    print('\n' + '=' * 70)
+    print('KEPLER ORBIT: WORK-PRECISION RESULTS')
+    print('=' * 70)
+    print(df.to_string(index=False))
+    print('\nPOSITION CONVERGENCE SLOPES:')
+    print(slopes)
+    print(f'\nDOP853 RHS evaluations: {nfev}')
+    print(f'DOP853 maximum position error: {doperr:.6e}')
+    edf, esl = energy_slope_test()
+    print('\n' + '=' * 70)
+    print('VELOCITY-VERLET ENERGY ERROR RESULTS')
+    print('=' * 70)
+    print(edf.to_string(index=False))
+    print('\nENERGY CONVERGENCE SLOPES:')
+    print(esl)
+    meta = {
+        'python': sys.version,
+        'numpy': np.__version__,
+        'scipy': scipy.__version__,
+        'platform': platform.platform(),
+        'cpu_model': 'AMD EPYC 9V74 80-Core Processor',
+        'cpu_visible_to_process': 3,
+        'reference': 'analytical Kepler equation for fixed-step comparisons; DOP853 adaptive baseline rtol=2.3e-14, atol=2.3e-15',
+        'force_evaluations_per_step': 'cached velocity-Verlet=1 new acceleration per step; RK4=4; Yoshida4=3 new acceleration evaluations per composed step',
+        'timing': 'single-run exploratory timing; accuracy conclusions use analytical solution, not runtime'
+    }
+    (OUT / 'final_benchmark_metadata.json').write_text(
+        json.dumps(meta, indent=2)
+    )
+    print('\n' + '=' * 70)
+    print('BENCHMARK COMPLETED')
+    print('=' * 70)
+    print(f'Tables saved to: {OUT}')
+    print(f'Figures saved to: {FIG}')
+    print('\nDisplaying generated figures...')
+    plt.show()
