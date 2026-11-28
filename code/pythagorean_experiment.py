@@ -109,7 +109,6 @@ def main():
     ax.legend()
     fig.tight_layout()
     fig.savefig(output_dir / "pythagorean_trajectory.png", dpi=300)
-    plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8, 5))
     ax.semilogy(times, np.maximum(relative_energy_error, np.finfo(float).tiny))
@@ -119,7 +118,6 @@ def main():
     ax.grid(True, which="both", alpha=0.3)
     fig.tight_layout()
     fig.savefig(output_dir / "pythagorean_energy_error.png", dpi=300)
-    plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(8, 5))
     for label, values in separations.items():
@@ -131,7 +129,6 @@ def main():
     ax.legend()
     fig.tight_layout()
     fig.savefig(output_dir / "pythagorean_pairwise_separation.png", dpi=300)
-    plt.close(fig)
 
     result_data = np.column_stack((
         times,
@@ -194,7 +191,8 @@ def main():
     print("Integration completed.")
     print(f"Maximum sampled relative energy error: {np.max(relative_energy_error):.6e}")
     print(f"Output directory: {output_dir}")
-
+    
+    plt.show()
 
 if __name__ == "__main__":
     main()
