@@ -156,4 +156,4 @@ def main():
         f.write('Platform: '+platform.platform()+'\n')
         import numpy, scipy, numba
         f.write(f'Python: {platform.python_version()}\nNumPy: {numpy.__version__}\nSciPy: {scipy.__version__}\nNumba: {numba.__version__}\n')
-if __name__=='__main__': main()
+        if __name__=='__main__': main()
