@@ -1,6 +1,8 @@
 import sys, numpy as np, pandas as pd, matplotlib.pyplot as plt
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+(ROOT / 'results' / 'tables').mkdir(parents=True, exist_ok=True)
+(ROOT / 'results' / 'figures').mkdir(parents=True, exist_ok=True)
 sys.path.insert(0,str(ROOT/'code'))
 import nbody_research as nb
 OUT=str(ROOT/'results'/'figures')+'/'
@@ -38,10 +40,10 @@ for method in methods:
  rows[method]=(np.array(ts),np.array(ee),np.array(ll))
 fig,ax=plt.subplots(figsize=(7.2,5.2))
 for method,(t,e,l) in rows.items():ax.semilogy(t,np.maximum(e,1e-18),label=method)
-ax.set_xlabel('Time (years)');ax.set_ylabel('Relative energy error');ax.set_title('Five-year integrator comparison (Δt = 2 days)');ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig02_energy_error_integrators.png',dpi=320);plt.close(fig)
+ax.set_xlabel('Time (years)');ax.set_ylabel('Relative energy error');ax.set_title('Five-year integrator comparison (Δt = 2 days)');ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig02_energy_error_integrators.png',dpi=320)
 fig,ax=plt.subplots(figsize=(7.2,5.2))
 for method,(t,e,l) in rows.items():ax.semilogy(t,np.maximum(l,1e-18),label=method)
-ax.set_xlabel('Time (years)');ax.set_ylabel('Relative angular-momentum error');ax.set_title('Five-year angular-momentum comparison (Δt = 2 days)');ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig03_angular_momentum_error_integrators.png',dpi=320);plt.close(fig)
+ax.set_xlabel('Time (years)');ax.set_ylabel('Relative angular-momentum error');ax.set_title('Five-year angular-momentum comparison (Δt = 2 days)');ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig03_angular_momentum_error_integrators.png',dpi=320)
 # Circular Sun-Earth convergence; exact circular analytical relative orbit at each tested dt.
 conv=[]
 for dtday in [4,2,1,.5,.25,.125]:
@@ -61,8 +63,9 @@ for dtday in [4,2,1,.5,.25,.125]:
 df=pd.DataFrame(conv,columns=['method','dt_days','max_position_error_au','max_energy_error']);df.to_csv(ROOT/'results'/'tables'/'convergence_results.csv',index=False)
 fig,ax=plt.subplots(figsize=(7.2,5.2))
 for method,g in df.groupby('method'):ax.loglog(g.dt_days,g.max_position_error_au,'o-',label=method)
-ax.set_xlabel('Timestep (days)');ax.set_ylabel('Maximum Earth position error (au)');ax.set_title('Timestep convergence including Yoshida4');ax.invert_xaxis();ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig04_timestep_convergence_position.png',dpi=320);plt.close(fig)
+ax.set_xlabel('Timestep (days)');ax.set_ylabel('Maximum Earth position error (au)');ax.set_title('Timestep convergence including Yoshida4');ax.invert_xaxis();ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig04_timestep_convergence_position.png',dpi=320)
 fig,ax=plt.subplots(figsize=(7.2,5.2))
 for method,g in df.groupby('method'):ax.loglog(g.dt_days,g.max_energy_error,'o-',label=method)
-ax.set_xlabel('Timestep (days)');ax.set_ylabel('Maximum relative energy error');ax.set_title('Energy-error convergence including Yoshida4');ax.invert_xaxis();ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig05_timestep_convergence_energy.png',dpi=320);plt.close(fig)
+ax.set_xlabel('Timestep (days)');ax.set_ylabel('Maximum relative energy error');ax.set_title('Energy-error convergence including Yoshida4');ax.invert_xaxis();ax.grid(True,which='both',alpha=.25);ax.legend();fig.tight_layout();fig.savefig(OUT+'fig05_timestep_convergence_energy.png',dpi=320)
 print('wrote figures and convergence CSV')
+plt.show()
