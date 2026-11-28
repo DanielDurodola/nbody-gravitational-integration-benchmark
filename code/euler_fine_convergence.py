@@ -1,6 +1,8 @@
 import sys, numpy as np, pandas as pd, matplotlib.pyplot as plt
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+(ROOT/'results'/'tables').mkdir(parents=True, exist_ok=True)
+(ROOT/'results'/'figures').mkdir(parents=True, exist_ok=True)
 sys.path.insert(0,str(ROOT/'code')); import nbody_research as nb
 G,AU,DAY,YEAR,MSUN,MEARTH=nb.G,nb.AU,nb.DAY,nb.YEAR,nb.MSUN,nb.MEARTH
 r0,v0,m=nb.sun_earth(); rows=[]
@@ -16,5 +18,16 @@ for steps in [1000,3000,10000,30000,100000,300000,1000000]:
 df=pd.DataFrame(rows,columns=['steps_per_year','timestep_days','max_position_error_au']);df.to_csv(ROOT/'results'/'tables'/'euler_fine_convergence.csv',index=False)
 # fit fine steps >= 10000
 q=df[df.steps_per_year>=10000];slope=np.polyfit(np.log(1/q.steps_per_year),np.log(q.max_position_error_au),1)[0]
-fig,ax=plt.subplots(figsize=(7.2,5.2));ax.loglog(df.steps_per_year,df.max_position_error_au,'o-');ax.set_xlabel('Steps per year');ax.set_ylabel('Maximum Earth position error (au)');ax.set_title(f'Forward Euler convergence on circular two-body orbit (slope={slope:.3f})');ax.grid(True,which='both',alpha=.25);fig.tight_layout();fig.savefig(ROOT/'results'/'figures'/'euler_fine_convergence.png',dpi=320);plt.close(fig)
-print(df.to_string(index=False));print('slope',slope)
+fig,ax=plt.subplots(figsize=(7.2,5.2));ax.loglog(df.steps_per_year,df.max_position_error_au,'o-');ax.set_xlabel('Steps per year');ax.set_ylabel('Maximum Earth position error (au)');ax.set_title(f'Forward Euler convergence on circular two-body orbit (slope={slope:.3f})');ax.grid(True,which='both',alpha=.25);fig.tight_layout();fig.savefig(ROOT/'results'/'figures'/'euler_fine_convergence.png',dpi=320)
+print("\n" + "=" * 65)
+print("FORWARD EULER: FINE-STEP CONVERGENCE RESULTS")
+print("=" * 65)
+
+print(df.to_string(index=False))
+
+print(f"\nEstimated convergence slope: {slope:.4f}")
+
+print("\nCSV results and figure have been saved successfully.")
+print("Displaying convergence figure...")
+
+plt.show()
