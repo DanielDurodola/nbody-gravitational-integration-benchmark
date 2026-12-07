@@ -244,6 +244,10 @@ Durodola, D. (2026). Conservation versus Trajectory Accuracy in Direct Gravitati
 
 The DOI above identifies the archived v1.3.0 software release. It does not imply that the associated manuscript has been peer-reviewed or published. Cite the manuscript separately according to its publication status.
 
+## Development
+
+This project is actively maintained and welcomes scientific computing improvements.
+
 ## License
 
 The Zenodo record currently identifies the release as MIT License. Before reusing or redistributing the code, confirm that a matching LICENSE file is present in the GitHub repository and that the license metadata is consistent.
