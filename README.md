@@ -246,7 +246,7 @@ The DOI above identifies the archived v1.3.0 software release. It does not imply
 
 ## Development
 
-This project is actively maintained and welcomes scientific computing improvements.
+This project is actively maintained and welcomes scientific computing improvements anytime.
 
 ## License
 
