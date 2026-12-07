@@ -2,14 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24927316.svg)](https://doi.org/10.5281/zenodo.24927316)
 
-https://zenodo.org/badge/DOI/10.5281/zenodo.24927316.svg
-
 A reproducible computational-physics benchmark comparing numerical methods for direct Newtonian gravitational N-body integration. The project studies the distinction between conservation behaviour and trajectory accuracy using analytical Kepler solutions, timestep refinement, long-duration eccentric-orbit integrations, and multi-body examples.
 
 Latest release: v1.3.0
 Latest release DOI: https://doi.org/10.5281/zenodo.24927316
 
 The earlier releases remain available:
+
 v1.2.0: https://doi.org/10.5281/zenodo.23566896
 
 v1.1.0: https://doi.org/10.5281/zenodo.23480336
