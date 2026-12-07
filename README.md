@@ -1,15 +1,16 @@
 ## Direct Gravitational N-Body Integration Benchmark
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23566896.svg)](https://doi.org/10.5281/zenodo.23566896)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24927316.svg)](https://doi.org/10.5281/zenodo.24927316)
 
-[![Release](https://img.shields.io/badge/release-v1.2.0-blue)](https://github.com/DurodolaDaniel/nbody-gravitational-integration-benchmark/releases/tag/v1.2.0)
+https://zenodo.org/badge/DOI/10.5281/zenodo.24927316.svg
 
 A reproducible computational-physics benchmark comparing numerical methods for direct Newtonian gravitational N-body integration. The project studies the distinction between conservation behaviour and trajectory accuracy using analytical Kepler solutions, timestep refinement, long-duration eccentric-orbit integrations, and multi-body examples.
 
-Latest release: v1.2.0
-Latest release DOI: https://doi.org/10.5281/zenodo.23566896
+Latest release: v1.3.0
+Latest release DOI: https://doi.org/10.5281/zenodo.24927316
 
 The earlier releases remain available:
+v1.2.0: https://doi.org/10.5281/zenodo.23566896
 
 v1.1.0: https://doi.org/10.5281/zenodo.23480336
 
@@ -240,7 +241,7 @@ These scripts are reproducibility/benchmark programs; the repository does not cu
 
 If you use this software or its benchmark outputs, cite the specific archived release:
 
-Durodola, D. (2026). Conservation versus Trajectory Accuracy in Direct Gravitational N-Body Integration: A Benchmark of Euler, Velocity-Verlet, RK4, and Yoshida4 (Version v1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.23566896
+Durodola, D. (2026). Conservation versus Trajectory Accuracy in Direct Gravitational N-Body Integration: A Benchmark of Euler, Velocity-Verlet, RK4, and Yoshida4 (Version v1.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24927316
 
 The DOI above identifies the archived v1.2.0 software release. It does not imply that the associated manuscript has been peer-reviewed or published. Cite the manuscript separately according to its publication status.
 
