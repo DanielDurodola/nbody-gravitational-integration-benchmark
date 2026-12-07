@@ -242,7 +242,7 @@ If you use this software or its benchmark outputs, cite the specific archived re
 
 Durodola, D. (2026). Conservation versus Trajectory Accuracy in Direct Gravitational N-Body Integration: A Benchmark of Euler, Velocity-Verlet, RK4, and Yoshida4 (Version v1.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24927316
 
-The DOI above identifies the archived v1.2.0 software release. It does not imply that the associated manuscript has been peer-reviewed or published. Cite the manuscript separately according to its publication status.
+The DOI above identifies the archived v1.3.0 software release. It does not imply that the associated manuscript has been peer-reviewed or published. Cite the manuscript separately according to its publication status.
 
 ## License
 
